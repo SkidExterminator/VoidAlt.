@@ -56,7 +56,6 @@ describe("Auto clicker tab", () => {
           doubleClick: false,
           intervalMs: 100,
           rotate: false,
-          clicksPerAccount: 10,
         },
       })
     );

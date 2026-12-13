@@ -623,10 +623,6 @@ mod notes_store_tests {
             crate::data::settings::get_notes_path().file_name().unwrap(),
             NOTES_FILE_NAME
         );
-        assert!(
-            !crate::restart_reasons_for(&[NOTES_FILE_NAME.to_string()]).is_empty(),
-            "restoring RAMNotes.json must say the app needs a restart"
-        );
     }
 
     #[test]

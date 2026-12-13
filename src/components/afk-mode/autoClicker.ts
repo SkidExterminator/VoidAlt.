@@ -15,8 +15,6 @@ export const AUTO_CLICKER_DEFAULT_INTERVAL_MS = 100;
 /** Abaixo disto o Roblox pode perder cliques: a tela avisa. */
 export const AUTO_CLICKER_WARN_BELOW_MS = 50;
 export const AUTO_CLICKER_MAX_INTERVAL_MS = 24 * 60 * 60 * 1000;
-export const AUTO_CLICKER_MAX_POINTS = 20;
-export const AUTO_CLICKER_DEFAULT_CLICKS_PER_ACCOUNT = 10;
 
 export interface IntervalParts {
   hours: number;
@@ -59,7 +57,6 @@ export interface AutoClickerRequest {
   doubleClick: boolean;
   intervalMs: number;
   rotate: boolean;
-  clicksPerAccount: number;
 }
 
 export interface AutoClickerStatus {
@@ -69,11 +66,6 @@ export interface AutoClickerStatus {
   clicks: number;
   startedAtMs: number | null;
   stopReason: string | null;
-}
-
-/** O que a configuração pede que é PRO: mais de uma posição e o revezamento. */
-export function needsPro(points: number, rotate: boolean): boolean {
-  return points > 1 || rotate;
 }
 
 /** A frase de cada motivo de parada (em inglês: chave do i18n). */

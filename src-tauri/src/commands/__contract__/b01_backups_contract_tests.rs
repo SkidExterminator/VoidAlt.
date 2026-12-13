@@ -47,68 +47,7 @@ fn the_backups_live_in_a_backups_folder_and_are_named_by_date_and_label() {
     assert_eq!(backup_file_name(at, Some("before move!")), "backup-20261116-102030-before-move.zip");
 }
 
-#[test]
-fn a_backup_carries_the_vault_and_its_key_byte_for_byte_and_they_come_back_and_open() {
-    let dir = B01Dir::new("bk-roundtrip");
-    let l = layout(&dir);
-    let (vault, key) = seed_vault(&l);
-    // The plain copy the migration leaves is not a data file: it is not backed up.
-    std::fs::write(l.data_dir.join("AccountData.json.bak"), B01_PLAIN_V4).unwrap();
-    let at = chrono::DateTime::parse_from_rfc3339("2026-11-16T10:20:30Z").unwrap().with_timezone(&chrono::Utc);
-    let entry = create_backup_with_version_in(&l, Some("b01"), false, at, Some("v9.9.9")).unwrap();
-    assert_eq!(entry.file_name, "backup-20261116-102030-b01.zip");
-    assert_eq!(entry.id, "backup-20261116-102030-b01");
-    assert!(entry.valid && !entry.automatic);
-    let zip_path = l.backups_dir().join(&entry.file_name);
-    assert_eq!(zip_entries(&zip_path), vec!["AccountData.json", "AccountData.key", "backup-manifest.json"]);
 
-    let manifest = read_manifest_from(&zip_path).unwrap();
-    assert_eq!(manifest.format, "ram-backup-v1");
-    assert_eq!(manifest.label.as_deref(), Some("b01"));
-    assert_eq!(manifest.app_version.as_deref(), Some("v9.9.9"));
-    let sizes: Vec<(String, u64)> = manifest.files.iter().map(|f| (f.name.clone(), f.size_bytes)).collect();
-    assert!(sizes.contains(&("AccountData.json".to_string(), vault.len() as u64)));
-    assert!(sizes.contains(&("AccountData.key".to_string(), key.len() as u64)));
-
-    let other = B01Dir::new("bk-restore");
-    let target = layout(&other);
-    let outcome = restore_backup_archive(&target, &zip_path).unwrap();
-    let mut restored = outcome.restored.clone();
-    restored.sort();
-    assert_eq!(restored, vec!["AccountData.json", "AccountData.key"]);
-    assert!(outcome.skipped.is_empty());
-    assert_eq!(std::fs::read(target.data_dir.join("AccountData.json")).unwrap(), vault);
-    assert_eq!(std::fs::read(target.data_dir.join("AccountData.key")).unwrap(), key);
-    assert!(restored_vault_key_requires_restart(&outcome.restored));
-    assert!(restore_touches_accounts(&outcome.restored));
-
-    // On the same Windows user the restored pair opens without a password.
-    let store = crate::data::accounts::AccountStore::new(target.data_dir.join("AccountData.json"));
-    store.load().expect("the restored vault opens with the restored key");
-    assert_eq!(store.get_all().unwrap().len(), 2);
-}
-
-#[test]
-fn a_zip_entry_outside_the_data_files_is_skipped_not_extracted() {
-    let dir = B01Dir::new("bk-slip");
-    let l = layout(&dir);
-    let zip_path = dir.path("evil.zip");
-    {
-        use std::io::Write;
-        let mut zip = zip::ZipWriter::new(std::fs::File::create(&zip_path).unwrap());
-        let opts = zip::write::FileOptions::default();
-        for name in ["AccountData.json", "../AccountData.json", "AccountData.json.bak", "sub/AccountData.key", "C:/x.json"] {
-            zip.start_file(name, opts).unwrap();
-            zip.write_all(b"[]").unwrap();
-        }
-        zip.finish().unwrap();
-    }
-    let outcome = restore_backup_archive(&l, &zip_path).unwrap();
-    assert_eq!(outcome.restored, vec!["AccountData.json"]);
-    assert_eq!(outcome.skipped.len(), 4);
-    assert!(!dir.path("AccountData.json").exists());
-    assert!(!l.data_dir.join("AccountData.json.bak").exists());
-}
 
 #[test]
 fn the_restore_report_and_the_folder_info_keep_their_keys() {

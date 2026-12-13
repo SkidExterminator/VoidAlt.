@@ -3,7 +3,6 @@ import {
   AUTO_CLICKER_DEFAULT_INTERVAL_MS,
   AUTO_CLICKER_MIN_INTERVAL_MS,
   intervalMs,
-  needsPro,
   splitInterval,
   stopReasonText,
 } from "./autoClicker";
@@ -20,12 +19,6 @@ describe("auto clicker rules", () => {
   it("splits the default back into its parts", () => {
     expect(splitInterval(AUTO_CLICKER_DEFAULT_INTERVAL_MS)).toEqual({ hours: 0, minutes: 0, seconds: 0, ms: 100 });
     expect(splitInterval(3_723_004)).toEqual({ hours: 1, minutes: 2, seconds: 3, ms: 4 });
-  });
-
-  it("only several positions or rotating accounts need PRO", () => {
-    expect(needsPro(1, false)).toBe(false);
-    expect(needsPro(2, false)).toBe(true);
-    expect(needsPro(1, true)).toBe(true);
   });
 
   it("says why it stopped, and nothing for the Stop button", () => {
