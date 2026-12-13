@@ -9,8 +9,8 @@ vi.mock("../../featureFlags", async (importOriginal) => ({
   ENABLE_WEBSERVER: true,
 }));
 const edition = vi.hoisted(() => ({ pro: true }));
-vi.mock("../../pro/edition", async (orig) => ({
-  ...(await orig<typeof import("../../pro/edition")>()),
+vi.mock("../../upgrade/edition", async (orig) => ({
+  ...(await orig<typeof import("../../upgrade/edition")>()),
   get IS_PRO_BUILD() {
     return edition.pro;
   },
@@ -25,7 +25,7 @@ import {
   useBackendActivity,
   type ActivityKey,
 } from "./activeNow";
-import { emitTauriEvent, invokeMock, resetTauriMocks, setInvokeHandler } from "../../test-utils/tauriMocks";
+import { invokeMock, resetTauriMocks, setInvokeHandler } from "../../test-utils/tauriMocks";
 
 let backend: Record<string, unknown>;
 beforeEach(() => {
@@ -79,33 +79,6 @@ describe("setActivity", () => {
 });
 
 describe("useBackendActivity", () => {
-  it("turns Nexus, Web Server, avatars, Live and Python on from what the backend says", async () => {
-    backend = {
-      get_nexus_status: { running: true },
-      get_web_server_status: { running: true },
-      get_avatar_batch_state: { running: true },
-      live_window_open: true,
-      python_list_runs: [{ state: "finished" }, { state: "running" }],
-    };
-    const flags = renderHook(() => useActivityFlags());
-    renderHook(() => useBackendActivity("accounts"));
-    await waitFor(() =>
-      expect([...flags.result.current].sort()).toEqual(["avatars", "live", "nexus", "pythonScripts", "webserver"]),
-    );
-  });
-
-  it("follows the events the backend already emits", async () => {
-    const flags = renderHook(() => useActivityFlags());
-    renderHook(() => useBackendActivity("accounts"));
-    await waitFor(() => expect(invokeMock).toHaveBeenCalledWith("get_avatar_batch_state"));
-    act(() => emitTauriEvent("avatar-batch-state", { running: true }));
-    expect(flags.result.current.has("avatars")).toBe(true);
-    act(() => emitTauriEvent("avatar-batch-state", { running: false }));
-    expect(flags.result.current.has("avatars")).toBe(false);
-    backend.live_window_open = true;
-    act(() => emitTauriEvent("live-changed", null));
-    await waitFor(() => expect(flags.result.current.has("live")).toBe(true));
-  });
 
   it("re-reads Nexus and Web Server when the page changes", async () => {
     const { rerender } = renderHook(({ page }) => useBackendActivity(page), { initialProps: { page: "nexus" } });

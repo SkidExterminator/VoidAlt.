@@ -11,11 +11,11 @@ vi.mock("@tauri-apps/api/app", () => ({ getVersion: vi.fn(async () => "2.4.0") }
 // A build grátis (14/11/2026): criar e restaurar backups é PRO (apagar é grátis)
 // (`backups`). Os backups que já existem aparecem e ficam como estão; exportar
 // as contas na hora continua grátis.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { BackupsTab } from "./BackupsTab";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { setStore } from "../../test-utils/renderWithStore";
 import { confirmMock, promptMock, resetPromptMocks } from "../../test-utils/promptMocks";
 import { invokeMock, resetTauriMocks, setInvokeMap } from "../../test-utils/tauriMocks";

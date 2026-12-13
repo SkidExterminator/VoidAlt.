@@ -1,7 +1,7 @@
 import { useTr } from "../../i18n/text";
-import { proFeature } from "../../pro/catalog";
-import { ProBadge } from "../../pro/ProBadge";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { proFeature } from "../../upgrade/catalog";
+import { ProBadge } from "../../upgrade/ProBadge";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 
 /**
  * Free build: the plain text box stays exactly as it was, and this one line

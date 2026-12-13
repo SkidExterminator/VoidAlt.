@@ -33,20 +33,6 @@ export const WINDOWS_FASTFLAG_ALLOWLIST = [
   "FIntGrassMovementReducedMotionFactor",
 ] as const;
 
-/**
- * Padrões prontos de FastFlags para Settings › Optimization (pedido do dono,
- * 28/10/2026: "quem entende pouco clica no + e tem mais desempenho"). **PRO**
- * desde 14/11/2026 (`fastflag_presets`): aqui ficam só o nome e a descrição de
- * cada um, que a build grátis mostra travados no lugar (a grátis nunca esconde
- * o PRO). As chaves de cada padrão e o "+" moram em src/pro/fastFlagPresets.ts,
- * que só a build PRO importa. Na grátis a pessoa escolhe cada chave à mão nos
- * menus de `FAST_FLAG_CONTROLS`, que continuam grátis.
- * Ver docs/features/performance.md ("FastFlags").
- *
- * FPS não está aqui: o Roblox recusa a FastFlag de FPS (o log do cliente diz
- * "Denied local configuration for: DFIntTaskSchedulerTargetFps"); o limite de
- * FPS do app vai pelo arquivo de configurações do Roblox e continua valendo.
- */
 
 export interface FastFlagPresetCard {
   id: "nuke" | "fps" | "memory";

@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 
 vi.mock("../../../store", async () => (await import("../../../test-utils/renderWithStore")).storeModuleMock());
 vi.mock("@tauri-apps/api/core", async () => (await import("../../../test-utils/tauriMocks")).tauriCoreMock());
-vi.mock("../../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 vi.mock("@tauri-apps/api/window", async () => (await import("../../../test-utils/tauriMocks")).tauriWindowMock());
 vi.mock("@tauri-apps/api/app", () => ({ getVersion: async () => "2.3.0" }));
 

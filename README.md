@@ -23,7 +23,7 @@ Fast and lightweight: rewritten from scratch in **Rust + TypeScript** with [Taur
 
 *MultiAlt was called **RAM — Roblox Account Manager** until v0.1.8: same app, same data, it updates itself to the new name.*
 
-Coming from RAM? **Add → Import Old Account Data** brings your accounts over.
+Coming from RAM? **Add → Bring in an old account file** brings your accounts over.
 
 Found a bug or have an idea? Open an [issue](https://github.com/luanmacea/MultiAlt/issues) or talk to us on [Discord](https://discord.gg/NPvyWgKbfH).
 
@@ -120,7 +120,7 @@ Give each account its own FPS, volume, graphics quality and screen mode.
 ### Memory and CPU limits
 Set a memory ceiling and a CPU priority for each client, and a hard CPU cap for AFK alts.
 
-### How many accounts your PC can run `PRO`
+### How many accounts your PC can run
 
 ### Background windows `PRO`
 
@@ -130,7 +130,7 @@ Set a memory ceiling and a CPU priority for each client, and a hard CPU cap for 
 Browser login, cookie, `user:pass`, `user:pass:cookie`, drag & drop a cookie, or import the old RAM `AccountData.json`.
 
 ### Import from Roblox Account Manager (RAM)
-**Add → Import Old Account Data** brings your RAM accounts over.
+**Add → Bring in an old account file** brings your RAM accounts over.
 
 ### Encrypted storage
 Accounts are always encrypted on disk: with your password, or with a device key if you don't set one. Optional "remember password".
@@ -216,7 +216,7 @@ Byfron has said multiple clients may be seen as suspicious behavior — turn it 
 It doesn't break Roblox's Terms of Service, but some games forbid alts — check the game's rules first.
 
 **How do I back up my accounts?**
-In the app: Settings → `Backups`. The zip includes `AccountData.key` — the backup can't be restored without it — so **if you have no password in the app, anyone with the zip can open your accounts**. If you keep backups in the cloud, set a password first (Settings → `Privacy & security` → `Change Encryption Method` → `Open` → `Pass Lock`).
+Free: Settings → `Backups` → `Export accounts` saves your accounts to a file, with a password or without (without one, **anyone with the file can log in to them**), and **Add → Bring in an old account file** brings them back. Creating and restoring full backups is **PRO**. That zip includes `AccountData.key` — the backup can't be restored without it — so **if you have no password in the app, anyone with the zip can open your accounts**. If you keep backups in the cloud, set a password first (Settings → `Privacy & security` → `Change Encryption Method` → `Open` → `Pass Lock`).
 
 **The app opened with a blank (or black) window. What now?**
 The UI is drawn by Microsoft Edge WebView2 Runtime, so reinstalling the app doesn't help. The app tries to recover: if the UI doesn't show up in 25 s it reopens with video acceleration off. To force that mode, **hold Shift** while the app opens (or add `--safe-mode` to the shortcut's *Target*). If it's still blank, repair **Microsoft Edge WebView2 Runtime** in Windows Settings → Apps → Installed apps → Modify → Repair, restart Windows and update your graphics driver.

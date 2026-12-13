@@ -1,14 +1,3 @@
-/**
- * A memória que as janelas do Roblox usam **neste PC**, para o Easy setup
- * trocar a estimativa de um cliente típico pela medida real
- * (docs/features/easy-setup.md). A leitura é a da Session (`clientMemory`, só
- * na build PRO, onde o teto de memória lê cada cliente).
- *
- * Fica guardada uma média móvel no `localStorage` (preferência desta máquina),
- * gravada no máximo uma vez por minuto. Janelas que o app acabou de mandar
- * liberar memória ficam de fora (a leitura cai e voltaria a subir), e as que
- * ainda estão abrindo também (menos de 300 MB).
- */
 import type { ClientMemory } from "../types";
 
 export const MEASURED_CLIENT_MEMORY_KEY = "ram_easy_setup_measured";

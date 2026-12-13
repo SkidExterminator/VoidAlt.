@@ -7,7 +7,7 @@
 import type { TOptions } from "i18next";
 import { formatMemoryMb } from "../../utils/memoryLimit";
 import type { SetupPlan } from "../../utils/easySetup";
-import type { ProFeatureCode } from "../../pro/catalog";
+import type { ProFeatureCode } from "../../upgrade/catalog";
 
 type Translate = (text: string, options?: TOptions) => string;
 

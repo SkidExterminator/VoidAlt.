@@ -2,8 +2,8 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { X } from "lucide-react";
 import { useTr } from "../../i18n/text";
 import { useBackdropClose } from "../../hooks/useBackdropClose";
-import { ProLabel } from "../../pro/ProLabel";
-import type { ProFeatureCode } from "../../pro/catalog";
+import { ProLabel } from "../../upgrade/ProLabel";
+import type { ProFeatureCode } from "../../upgrade/catalog";
 import { Button } from "./Button";
 
 /**

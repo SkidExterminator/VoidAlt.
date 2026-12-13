@@ -10,7 +10,7 @@ vi.mock("../../../hooks/usePrompt", async () => (await import("../../../test-uti
 // Os dois editores PRO (gradiente e imagem) vêm de imports preguiçosos independentes.
 // A imagem demora de propósito: com a máquina cheia ela já chegou depois do gradiente
 // e o teste de ordem lia a lista cedo demais (falha de 09/12/2026).
-vi.mock("../../../pro/background/BackgroundThemeSection", async (importOriginal) => {
+vi.mock("../../../upgrade/background/BackgroundThemeSection", async (importOriginal) => {
   await new Promise((resolve) => setTimeout(resolve, 300));
   return await importOriginal();
 });

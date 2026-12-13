@@ -8,11 +8,11 @@ vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/taur
 vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tauriMocks")).tauriEventMock());
 vi.mock("../../hooks/usePrompt", async () => (await import("../../test-utils/promptMocks")).promptModuleMock());
 // A build grátis: suporte não é PRO, o botão aparece e funciona igual.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { SessionPage } from "../pages/SessionPage";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { makeAccount, makePlatformCapabilities, renderWithStore } from "../../test-utils/renderWithStore";
 import { resetPromptMocks } from "../../test-utils/promptMocks";
 import { invokeMock, resetTauriMocks, setInvokeMap } from "../../test-utils/tauriMocks";
@@ -70,9 +70,9 @@ describe("Report a problem in the free build", () => {
     const file = (saves[0][1] as { text: string }).text;
     // O resumo em cima, o relatório completo embaixo, no mesmo arquivo.
     expect(file.startsWith("MultiAlt problem report - ")).toBe(true);
-    expect(file).toContain("Auto-reconnect: not available (PRO feature");
+    expect(file).toContain("Auto-reconnect: default ON");
     expect(file).toContain("free build (standard), no PRO");
-    expect(file).toContain("Not attempted: automatic reconnect is a MultiAlt PRO feature");
+    expect(file).toContain("Not attempted: automatic reconnect was off for this account");
     expect(file).toContain("Roblox log around the drop (redacted):");
     expect(file).not.toContain("attach it");
 

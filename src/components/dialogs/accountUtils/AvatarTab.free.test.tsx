@@ -6,12 +6,12 @@ import userEvent from "@testing-library/user-event";
 vi.mock("../../../store", async () => (await import("../../../test-utils/renderWithStore")).storeModuleMock());
 vi.mock("@tauri-apps/api/core", async () => (await import("../../../test-utils/tauriMocks")).tauriCoreMock());
 // Build grátis: o guarda-roupa e o código de roupa são PRO desde 05/12/2026 (dono).
-vi.mock("../../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { AvatarTab } from "./AvatarTab";
 import { makeAccount, setStore } from "../../../test-utils/renderWithStore";
 import { invokeMock, resetTauriMocks } from "../../../test-utils/tauriMocks";
-import { resetPlansRequest, takePlansNavigation } from "../../../pro/upgradeDialogState";
+import { resetPlansRequest, takePlansNavigation } from "../../../upgrade/upgradeDialogState";
 
 const ACCOUNT = makeAccount({ UserID: 4242, Username: "alt-default" });
 

@@ -1,6 +1,6 @@
 import { useState, useRef, useMemo, useEffect, useCallback } from "react";
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
-import { publishShowProTags, publishShowProTagsFrom } from "../pro/proTags";
+import { publishShowProTags, publishShowProTagsFrom } from "../upgrade/proTags";
 
 /**
  * RAMSettings.ini as seen by a screen: the whole file loaded once, edits shown

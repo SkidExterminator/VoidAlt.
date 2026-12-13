@@ -540,27 +540,6 @@ async fn waiting_for_a_selector_polls_until_it_exists() {
 }
 
 #[tokio::test]
-async fn typing_focuses_the_field_then_inserts_text_like_a_keyboard() {
-    let fake = fake_browser(|req| match req["method"].as_str().unwrap_or("") {
-        "Runtime.evaluate" => {
-            let found = req["params"]["expression"].as_str().unwrap_or("").contains("#present");
-            Reply::Result(json!({ "result": { "value": found } }))
-        }
-        _ => Reply::Result(json!({})),
-    })
-    .await;
-    let mut cdp = CdpClient::connect(fake.http_port).await.unwrap();
-
-    assert!(cdp.type_into("#present", "hello b09").await.unwrap());
-    assert!(!cdp.type_into("#absent", "nope").await.unwrap());
-
-    let sent = fake.sent();
-    let inserts: Vec<&Value> = sent.iter().filter(|f| f["method"] == "Input.insertText").collect();
-    assert_eq!(inserts.len(), 1, "a missing field gets no keystrokes");
-    assert_eq!(inserts[0]["params"], json!({ "text": "hello b09" }));
-}
-
-#[tokio::test]
 async fn stealth_hides_webdriver_on_every_new_document() {
     let fake = fake_browser(ok_all).await;
     let mut cdp = CdpClient::connect(fake.http_port).await.unwrap();

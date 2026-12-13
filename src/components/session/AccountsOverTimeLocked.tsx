@@ -1,7 +1,7 @@
 import { LockKeyhole } from "lucide-react";
 import { useTr } from "../../i18n/text";
-import { ProBadge } from "../../pro/ProBadge";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { ProBadge } from "../../upgrade/ProBadge";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { Button } from "../ui/Button";
 
 /** O degrau de mentira do desenho borrado: não é dado de ninguém, e o borrado não entra no Tab (`inert`). */

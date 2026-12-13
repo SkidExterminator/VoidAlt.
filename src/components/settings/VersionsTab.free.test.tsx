@@ -9,7 +9,7 @@ vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/taur
 vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tauriMocks")).tauriEventMock());
 // A build grátis: o "Check for updates" voltou a ser grátis (12/11/2026) e
 // funciona igual à PRO, sem linha travada.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { VersionsTab } from "./VersionsTab";
 import { useSettings } from "../../hooks/useSettings";

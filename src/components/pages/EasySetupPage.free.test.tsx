@@ -10,12 +10,12 @@ vi.mock("../../hooks/usePrompt", async () => (await import("../../test-utils/pro
 // A build grátis: a otimização de um clique é grátis desde 05/12/2026 (foi PRO
 // de 14/11 a 05/12), com a prévia de cada mudança antes de gravar. O "Find my
 // maximum", a eficiência extrema e as FastFlags de desempenho, desde 07/12/2026.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { EasySetupPage, resetEasySetupPageStateForTests } from "./EasySetupPage";
 import { SessionPage } from "./SessionPage";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { makeAccount, renderWithStore } from "../../test-utils/renderWithStore";
 import { resetPromptMocks } from "../../test-utils/promptMocks";
 import { resetTauriMocks, setInvokeMap } from "../../test-utils/tauriMocks";

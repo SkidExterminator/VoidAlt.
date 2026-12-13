@@ -7,11 +7,11 @@ vi.mock("../../store", async () => (await import("../../test-utils/renderWithSto
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tauriMocks")).tauriEventMock());
 // Build grátis: o relatório de quedas inteiro é PRO (`drop_report`, 14/11/2026).
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { DropReasonsView } from "./DropReasonsView";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { makeAccount, renderWithStore } from "../../test-utils/renderWithStore";
 import { invokeMock, resetTauriMocks, setInvokeHandler } from "../../test-utils/tauriMocks";
 

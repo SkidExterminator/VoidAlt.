@@ -4,12 +4,12 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 // A build grátis: o modo Python continua à vista, com o selo, e leva ao upgrade.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { ScriptsModeSwitch } from "./ScriptsModeSwitch";
 import { ENABLE_PYTHON_SCRIPTS } from "../../featureFlags";
-import { resetPlansRequest } from "../../pro/upgradeDialogState";
-import * as upgrade from "../../pro/upgradeDialogState";
+import { resetPlansRequest } from "../../upgrade/upgradeDialogState";
+import * as upgrade from "../../upgrade/upgradeDialogState";
 
 afterEach(() => {
   cleanup();

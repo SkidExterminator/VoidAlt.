@@ -22,8 +22,8 @@ vi.mock("@tauri-apps/api/event", () => ({
     return Promise.resolve(() => {});
   },
 }));
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: (...args: unknown[]) => h.upgrade(...args) }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: (...args: unknown[]) => h.upgrade(...args) }));
 
 import { StoreProvider, useStore } from "../../store";
 

@@ -7,13 +7,13 @@ vi.mock("../../store", async () => (await import("../../test-utils/renderWithSto
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tauriMocks")).tauriEventMock());
 // A build grátis: "Create Accounts" leva ao upgrade.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { AddAccountDialog } from "./AddAccountDialog";
 import { Toolbar } from "../layout/Toolbar";
 import { makeAccount, setStore } from "../../test-utils/renderWithStore";
 import { resetTauriMocks, setInvokeHandler } from "../../test-utils/tauriMocks";
-import * as upgrade from "../../pro/upgradeDialogState";
+import * as upgrade from "../../upgrade/upgradeDialogState";
 
 beforeEach(() => {
   resetTauriMocks();

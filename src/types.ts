@@ -211,10 +211,6 @@ export interface PlatformCapabilities {
   supportsUpdater: boolean;
   /** Volume ao vivo por cliente: só com a feature `live-audio` no binário. */
   supportsLiveAudio: boolean;
-  /**
-   * Teto de memória que libera RAM antes de fechar o cliente: só com a feature
-   * `memory-trim` no binário (só na build PRO, via `pro`, desde 13/11/2026).
-   */
   supportsMemoryTrim: boolean;
   /** Por que algo está desligado aqui, e avisos para mostrar (já em inglês, a tela traduz). */
   reasons: string[];

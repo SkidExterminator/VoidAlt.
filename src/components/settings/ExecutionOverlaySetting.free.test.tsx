@@ -5,11 +5,11 @@ import userEvent from "@testing-library/user-event";
 
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 // A build grátis: o overlay de execução é PRO e aparece travado no lugar (nada PRO some).
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { ExecutionOverlaySetting } from "./ExecutionOverlaySetting";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { invokeMock, resetTauriMocks } from "../../test-utils/tauriMocks";
 
 beforeEach(() => {

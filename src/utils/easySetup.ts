@@ -434,10 +434,6 @@ export interface SetupInput {
   measuredClientMb?: number | null;
   /** Memória das janelas do Roblox abertas agora (para não contar como "outros programas"). */
   runningClientsMb?: number | null;
-  /**
-   * O teto de memória vai rodar de verdade (build PRO: é ela que aplica e
-   * apara). Sem isso o plano não conta com o corte da memória do Gerenciador.
-   */
   memoryLimitRuns?: boolean;
   /**
    * "Ignore the reserve limit" (PRO): o limite de confirmação (RAM + arquivo de

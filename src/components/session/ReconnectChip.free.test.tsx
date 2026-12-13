@@ -11,13 +11,13 @@ vi.mock("../../hooks/usePrompt", async () => (await import("../../test-utils/pro
 // A build grátis: reconectar as contas que caem é grátis desde 05/12/2026 (foi
 // PRO de 14/11 a 05/12, `auto_reconnect`), como o reinício do cliente que vaza
 // memória. Toda opção funciona, sem selo.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { ReconnectBulkChip, ReconnectChip } from "./ReconnectChip";
 import { SessionPage } from "../pages/SessionPage";
 import { KeepInGameTab } from "../settings/KeepInGameTab";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { useSettings } from "../../hooks/useSettings";
 import { makeAccount, renderWithStore } from "../../test-utils/renderWithStore";
 import { resetPromptMocks } from "../../test-utils/promptMocks";

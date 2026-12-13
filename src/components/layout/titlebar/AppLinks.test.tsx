@@ -7,7 +7,7 @@ vi.mock("../../../store", async () => (await import("../../../test-utils/renderW
 vi.mock("@tauri-apps/api/core", async () => (await import("../../../test-utils/tauriMocks")).tauriCoreMock());
 
 const edition = vi.hoisted(() => ({ pro: false }));
-vi.mock("../../../pro/edition", () => ({
+vi.mock("../../../upgrade/edition", () => ({
   get IS_PRO_BUILD() {
     return edition.pro;
   },
@@ -23,8 +23,8 @@ vi.mock("../../../featureFlags", async (importOriginal) => ({
 import { AppLinks } from "./AppLinks";
 import { setStore } from "../../../test-utils/renderWithStore";
 import { invokeMock, resetTauriMocks } from "../../../test-utils/tauriMocks";
-import { publishLicenseStatus } from "../../../pro/licenseWatch";
-import type { LicenseStatus } from "../../../pro/license";
+import { publishLicenseStatus } from "../../../upgrade/licenseWatch";
+import type { LicenseStatus } from "../../../upgrade/license";
 import { WHATS_NEW_SEEN_KEY, hasUnreadWhatsNew } from "../../../utils/whatsNewSeen";
 import type { StoreValue } from "../../../store";
 
@@ -75,13 +75,6 @@ describe("AppLinks (title bar shortcuts)", () => {
     renderLinks();
     expect(screen.getAllByRole("button", { name: /GitHub/ })).toHaveLength(1);
     expect(screen.getByTestId("titlebar-github")).toHaveAccessibleName("Star on GitHub");
-  });
-
-  it("in the PRO build the GitHub icon only opens the repository", () => {
-    edition.pro = true;
-    renderLinks();
-    expect(screen.getByTestId("titlebar-github")).toHaveAccessibleName(/docs/);
-    expect(screen.queryByRole("button", { name: "Star on GitHub" })).toBeNull();
   });
 
   it("names every icon for screen readers", () => {

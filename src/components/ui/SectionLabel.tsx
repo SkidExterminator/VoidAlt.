@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useTr } from "../../i18n/text";
-import { ProBadge } from "../../pro/ProBadge";
-import type { ProFeatureCode } from "../../pro/catalog";
+import { ProBadge } from "../../upgrade/ProBadge";
+import type { ProFeatureCode } from "../../upgrade/catalog";
 import { useFieldLayout } from "./fieldLayout";
 
 /**

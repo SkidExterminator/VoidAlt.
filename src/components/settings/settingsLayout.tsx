@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { ChevronRight, Info, OctagonAlert, TriangleAlert } from "lucide-react";
 import { FieldLayoutContext } from "../ui/fieldLayout";
-import type { ProFeatureCode } from "../../pro/catalog";
-import { ProLabel } from "../../pro/ProLabel";
+import type { ProFeatureCode } from "../../upgrade/catalog";
+import { ProLabel } from "../../upgrade/ProLabel";
 
 /**
  * O desenho da página Settings (redesign 12/11/2026), igual em todas as seções.

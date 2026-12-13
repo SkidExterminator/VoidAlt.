@@ -7,7 +7,7 @@ vi.mock("../../store", async () => (await import("../../test-utils/renderWithSto
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 vi.mock("../../hooks/usePrompt", async () => (await import("../../test-utils/promptMocks")).promptModuleMock());
 // Build grátis: copiar o avatar para várias contas é grátis desde 03/12/2026 (dono).
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { AccountUtilsDialog } from "./AccountUtilsDialog";
 import { makeAccount, setStore } from "../../test-utils/renderWithStore";

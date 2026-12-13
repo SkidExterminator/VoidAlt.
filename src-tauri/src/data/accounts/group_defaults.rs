@@ -21,8 +21,6 @@
 /// Chave do INI (seção `General`).
 pub const GROUP_DEFAULTS_KEY: &str = "GroupDefaults";
 
-/// O interruptor das exceções de launch da conta (o mesmo de launch_shared.rs,
-/// que só existe na build PRO hoje).
 const GD_OVERRIDES_ENABLED: &str = "ClientOverridesEnabled";
 const GD_MAX_FPS: &str = "ClientOverrideMaxFPS";
 const GD_GRAPHICS: &str = "ClientOverrideGraphics";

@@ -1,8 +1,8 @@
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useTr } from "../../i18n/text";
-import type { ProFeatureCode } from "../../pro/catalog";
-import { ProBadge } from "../../pro/ProBadge";
+import type { ProFeatureCode } from "../../upgrade/catalog";
+import { ProBadge } from "../../upgrade/ProBadge";
 const COLLAPSED_KEY_PREFIX = "multialt.sidebarSection.collapsed.";
 
 /** Recolhida da última vez? Só conveniência de quem olha: sem storage, abre. */

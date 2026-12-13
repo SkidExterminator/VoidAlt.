@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 
 // Build grátis: o reset não mexe nas opções PRO, e a confirmação diz isso.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { ResetSettingsDialog } from "./ResetSettingsDialog";
 

@@ -8,7 +8,7 @@ vi.mock("../../store", async () => (await import("../../test-utils/renderWithSto
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tauriMocks")).tauriEventMock());
 vi.mock("../../hooks/usePrompt", async () => (await import("../../test-utils/promptMocks")).promptModuleMock());
-vi.mock("../../pro/edition", () => ({
+vi.mock("../../upgrade/edition", () => ({
   get IS_PRO_BUILD() {
     return edition.pro;
   },

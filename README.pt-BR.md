@@ -21,7 +21,7 @@ Rápido e leve: reescrito do zero em **Rust + TypeScript** com [Tauri](https://t
 
 *O MultiAlt se chamava **RAM — Roblox Account Manager** até a v0.1.8: o mesmo app, os mesmos dados, e ele se atualiza sozinho para o nome novo.*
 
-Vindo do RAM? **Add → Import Old Account Data** traz as suas contas.
+Vindo do RAM? **Add → Bring in an old account file** traz as suas contas.
 
 Achou um bug ou tem uma ideia? Abra uma [issue](https://github.com/luanmacea/MultiAlt/issues) ou fale com a gente no [Discord](https://discord.gg/NPvyWgKbfH).
 
@@ -41,7 +41,7 @@ Baixe só deste repositório. Os arquivos `zz-…sig` da [página da release](ht
 | Funcionalidade | O que faz |
 | :--- | :--- |
 | Várias formas de adicionar | Login pelo navegador, cookie, `usuario:senha`, `usuario:senha:cookie`, arrastar um cookie para a lista, ou importar o `AccountData.json` do RAM antigo |
-| Criador de contas | Cria contas de graça no navegador embutido: o app preenche nome, senha, data e gênero, você só resolve o CAPTCHA. Prefixo de nome para o lote inteiro |
+| Criador de contas | **PRO.** Cria contas no navegador embutido: o app preenche nome, senha, data e gênero, você só resolve o CAPTCHA. Prefixo de nome para o lote inteiro |
 | Contas criptografadas | As contas ficam sempre criptografadas no disco — com a sua senha, ou com uma chave do aparelho se você não definir uma. "Lembrar senha" opcional |
 | Grupos e ordem | Arrastar e soltar, grupos, ordem manual que sobrevive a fechar o app, alias de até 240 caracteres, descrição, campos livres |
 | Status ao vivo | Quem está online, em jogo ou no Studio, qual sessão expirou e quais contas estão paradas há 20+ dias |
@@ -50,7 +50,7 @@ Baixe só deste repositório. Os arquivos `zz-…sig` da [página da release](ht
 | Make Friends | Faz todas as contas virarem amigas entre si (mesh) ou de uma conta (star), com intervalo configurável |
 | Avatares | Monte roupas com itens oficiais gratuitos do Roblox e vista várias contas com elas. Nunca gasta Robux |
 | Modo streamer | Esconde os nomes de usuário na lista para gravar ou fazer live |
-| Backups | Cria, lista e restaura backups de contas, settings, scripts e temas de dentro do app |
+| Backups | Exportar as contas para um arquivo é grátis. **PRO:** criar e restaurar backups de contas, settings, scripts e temas de dentro do app |
 
 ### Jogar
 | Funcionalidade | O que faz |
@@ -103,7 +103,7 @@ A Byfron já declarou que múltiplos clientes podem ser vistos como comportament
 Não viola os Termos de Serviço do Roblox, mas alguns jogos proíbem alts — confira as regras do jogo antes.
 
 **Como faço backup das minhas contas?**
-Pelo app: Settings → `Backups`. O zip leva o `AccountData.key` junto — sem ele o backup não restaura —, então, **sem senha no app, quem tiver o zip consegue abrir as contas**. Se você guarda backup em nuvem, ponha senha antes (Settings → `Privacy & security` → `Change Encryption Method` → `Open` → `Pass Lock`).
+De graça: Settings → `Backups` → `Export accounts` salva as contas num arquivo, com senha ou sem (sem senha, **quem tiver o arquivo consegue entrar nelas**), e **Add → Bring in an old account file** traz de volta. Criar e restaurar backups completos é **PRO**. Esse zip leva o `AccountData.key` junto — sem ele o backup não restaura —, então, **sem senha no app, quem tiver o zip consegue abrir as contas**. Se você guarda backup em nuvem, ponha senha antes (Settings → `Privacy & security` → `Change Encryption Method` → `Open` → `Pass Lock`).
 
 **O app abriu com a janela em branco (ou preta). E agora?**
 A interface é desenhada pelo Microsoft Edge WebView2 Runtime, então reinstalar o app não resolve. O app tenta se recuperar sozinho: se a interface não aparecer em 25 s, ele reabre com a aceleração de vídeo desligada. Para forçar esse modo, **segure Shift** enquanto o app abre (ou acrescente `--safe-mode` ao campo *Destino* do atalho). Se continuar em branco, repare o **Microsoft Edge WebView2 Runtime** em Configurações do Windows → Aplicativos → Aplicativos instalados → Modificar → Reparar, reinicie o Windows e atualize o driver de vídeo.

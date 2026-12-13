@@ -5,7 +5,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 vi.mock("../../store", async () => (await import("../../test-utils/renderWithStore")).storeModuleMock());
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 // A build grátis: as páginas PRO continuam na barra, com o selo.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { NavSidebar } from "./NavSidebar";
 import { setStore } from "../../test-utils/renderWithStore";
@@ -18,7 +18,7 @@ function nav(page: string): HTMLElement {
 
 describe("NavSidebar in the free build", () => {
   // Dono, 07/12/2026: o selo PRO cortava o nome ("Remote acce…"). Na barra o item fica só com o nome (o leitor de tela
-  // ainda ouve que é PRO); o selo e o bloqueio continuam dentro de cada página PRO (src/pro/proSurfaces.test.ts).
+  // ainda ouve que é PRO); o selo e o bloqueio continuam dentro de cada página PRO (src/upgrade/proSurfaces.test.ts).
   it("keeps Live, Remote access, Groups and Discord alerts visible, named in full, without the PRO badge", () => {
     setStore();
     render(<NavSidebar />);

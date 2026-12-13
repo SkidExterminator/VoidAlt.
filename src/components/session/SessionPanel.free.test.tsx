@@ -9,7 +9,7 @@ vi.mock("../../hooks/usePrompt", async () => (await import("../../test-utils/pro
 // A build grátis: Follow a user em lote é PRO (`batch_actions`) e o progresso
 // dele no Painel de Sessão não existe. Make Friends em lote é grátis desde
 // 03/12/2026 (decisão do dono): o progresso dele aparece.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { SessionPanel } from "./SessionPanel";
 import { makeAccount, renderWithStore } from "../../test-utils/renderWithStore";

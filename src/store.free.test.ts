@@ -21,11 +21,11 @@ vi.mock("@tauri-apps/api/event", () => ({
 // presets (`launch_presets`) são PRO; a store grátis não chama nem ouve nada
 // deles, e abre a página Plans. "Check accounts" e "Make Friends" em lote são
 // grátis desde 03/12/2026 (decisão do dono).
-vi.mock("./pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("./pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("./upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("./upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { StoreProvider, useStore } from "./store";
-import { openUpgradeDialog } from "./pro/upgradeDialogState";
+import { openUpgradeDialog } from "./upgrade/upgradeDialogState";
 
 const ACCOUNT: Account = {
   Valid: true,

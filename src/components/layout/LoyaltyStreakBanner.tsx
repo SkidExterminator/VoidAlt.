@@ -3,9 +3,9 @@ import { invoke } from "@tauri-apps/api/core";
 import { useTranslation } from "react-i18next";
 import { CalendarClock, X } from "lucide-react";
 import { useTr } from "../../i18n/text";
-import { localDayKey, refreshLicense } from "../../pro/license";
-import { currentLicenseStatus, reloadLicenseStatus, useLicenseWatch } from "../../pro/licenseWatch";
-import { loyaltyGrace, loyaltyGraceText } from "../../pro/loyaltyStreak";
+import { localDayKey, refreshLicense } from "../../upgrade/license";
+import { currentLicenseStatus, reloadLicenseStatus, useLicenseWatch } from "../../upgrade/licenseWatch";
+import { loyaltyGrace, loyaltyGraceText } from "../../upgrade/loyaltyStreak";
 
 /** Dia (local) em que a faixa foi dispensada: some até o dia seguinte. */
 export const LOYALTY_NOTICE_DISMISSED_KEY = "multialt.loyaltyNoticeDismissedOn";
@@ -29,18 +29,6 @@ function dismissedToday(nowMs: number): boolean {
   }
 }
 
-/**
- * Faixa da fidelidade (montada nas duas builds; na PRO a key acabada leva à
- * tela da key, que tem o mesmo aviso, então na prática aparece na grátis): a
- * key guardada neste PC acabou há no máximo 3 dias, e renovar até o fim desse
- * prazo mantém a sequência do desconto de fidelidade da loja
- * (`src/pro/loyaltyStreak.ts`). Não tranca nada; dispensada, some até o dia
- * seguinte. Passados os 3 dias, some de vez.
- *
- * "Renew" abre a loja pelo `license_open_store` (o mesmo endereço do
- * `license_open_renew_page`, que só existe na build PRO). Ao voltar da loja,
- * pergunta ao servidor uma vez: quem renovou vê a faixa sumir.
- */
 export function LoyaltyStreakBanner() {
   const t = useTr();
   const { i18n } = useTranslation();

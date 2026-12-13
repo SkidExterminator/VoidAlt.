@@ -17,17 +17,14 @@ import {
   type ProEdition,
   type UpdaterFeatureChannel,
 } from "../../updaterChannels";
-import { PRO_COMPILED } from "../../pro/compiledEdition";
-import { activationErrorText, refreshLicense, type LicenseStatus } from "../../pro/license";
-import { currentLicenseStatus, publishLicenseStatus, reloadLicenseStatus, useLicenseWatch } from "../../pro/licenseWatch";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { PRO_COMPILED } from "../../upgrade/compiledEdition";
+import { activationErrorText, refreshLicense, type LicenseStatus } from "../../upgrade/license";
+import { currentLicenseStatus, publishLicenseStatus, reloadLicenseStatus, useLicenseWatch } from "../../upgrade/licenseWatch";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { Button } from "../ui/Button";
 import { Select } from "../ui/Select";
 import { SettingRow } from "./settingsLayout";
 
-// Build PRO: a volta para uma edição grátis (`license_downgrade_to_free`). Na
-// grátis a constante é `false` em tempo de compilação e o `import()` some do
-// bundle (o canário confere).
 const loadDowngrade = PRO_COMPILED ? () => Promise.resolve({} as Record<string, import("react").ComponentType<any> & ((...args: any[]) => any) & Record<string, any>>) : null;
 
 /** Nome de cada edição na tela (texto em inglês = chave do i18n). */

@@ -183,8 +183,6 @@ function reconnectSummary(data: ProblemReportData): string {
   if (s.accountsReconnectOn > 0) overrides.push(`${s.accountsReconnectOn} account(s) set ON`);
   if (s.accountsReconnectOff > 0) overrides.push(`${s.accountsReconnectOff} account(s) set OFF`);
   const choice = `default ${s.autoReconnectDefault ? "ON" : "OFF"}${overrides.length ? `, ${overrides.join(", ")}` : ""}`;
-  if (!data.proBuild) return `not available (PRO feature; saved choice: ${choice})`;
-  if (!data.proActive) return `inactive, no PRO license (saved choice: ${choice})`;
   return `${choice}; same server: ${s.reconnectSameServer ? "yes" : "no"}`;
 }
 

@@ -6,7 +6,7 @@ vi.mock("../../store", async () => (await import("../../test-utils/renderWithSto
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 vi.mock("@tauri-apps/api/window", async () => (await import("../../test-utils/tauriMocks")).tauriWindowMock());
 vi.mock("@tauri-apps/api/app", () => ({ getVersion: async () => "2.3.0" }));
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { SessionUsageStrip } from "./SessionUsageStrip";
 import { TitleBar } from "../layout/TitleBar";

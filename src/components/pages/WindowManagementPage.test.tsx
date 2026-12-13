@@ -6,7 +6,7 @@ import userEvent from "@testing-library/user-event";
 vi.mock("../../store", async () => (await import("../../test-utils/renderWithStore")).storeModuleMock());
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tauriMocks")).tauriEventMock());
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: true }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: true }));
 
 import { WindowManagementPage } from "./WindowManagementPage";
 import { clearMonitorsCache } from "../window-management/WindowGridSection";

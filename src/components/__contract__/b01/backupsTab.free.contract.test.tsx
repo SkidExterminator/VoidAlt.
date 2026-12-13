@@ -15,11 +15,11 @@ vi.mock("@tauri-apps/api/core", async () => (await import("../../../test-utils/t
 vi.mock("@tauri-apps/api/event", async () => (await import("../../../test-utils/tauriMocks")).tauriEventMock());
 vi.mock("../../../hooks/usePrompt", async () => (await import("../../../test-utils/promptMocks")).promptModuleMock());
 vi.mock("@tauri-apps/api/app", () => ({ getVersion: vi.fn(async () => "2.4.0") }));
-vi.mock("../../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { BackupsTab } from "../../settings/BackupsTab";
-import { openUpgradeDialog } from "../../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../../upgrade/upgradeDialogState";
 import { setStore } from "../../../test-utils/renderWithStore";
 import { confirmMock, promptAnswers, promptMock, resetPromptMocks } from "../../../test-utils/promptMocks";
 import { invokeMock, resetTauriMocks, setInvokeHandler } from "../../../test-utils/tauriMocks";

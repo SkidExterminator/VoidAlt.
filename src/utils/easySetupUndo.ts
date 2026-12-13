@@ -1,18 +1,3 @@
-/**
- * Aplicar e desfazer do Easy setup (docs/features/easy-setup.md). Puro: decide
- * o que gravar e guarda o "antes" de tudo; quem grava é a tela, pelos mesmos
- * caminhos de sempre (`updateSetting`, `updateAccount`).
- *
- * - Só grava o que muda: setting que já está no valor não entra no "antes".
- * - Campo de conta (`Account.Fields`) só a build PRO escreve (a conta
- *   principal: exceções, prioridade de CPU, limite de memória). Credencial
- *   nunca passa por aqui: só as chaves listadas em `FieldWrite`.
- * - Desfazer devolve cada valor **só se ele ainda é o que o Easy setup
- *   gravou**. O que a pessoa mudou depois fica como ela deixou (`kept`).
- *
- * O "antes" mora no `localStorage` (exceção já listada em
- * docs/architecture.md): é preferência desta máquina, como os favoritos.
- */
 import type { Account } from "../types";
 import type { SettingWrite } from "./easySetup";
 

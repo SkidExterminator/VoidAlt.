@@ -1,8 +1,8 @@
 import { LockKeyhole } from "lucide-react";
 import { useTr } from "../../i18n/text";
-import { proFeature } from "../../pro/catalog";
-import { ProBadge } from "../../pro/ProBadge";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { proFeature } from "../../upgrade/catalog";
+import { ProBadge } from "../../upgrade/ProBadge";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { Button } from "../ui/Button";
 
 /*

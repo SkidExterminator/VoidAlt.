@@ -10,12 +10,12 @@ vi.mock("../../../store", async () => (await import("../../../test-utils/renderW
 vi.mock("@tauri-apps/api/core", async () => (await import("../../../test-utils/tauriMocks")).tauriCoreMock());
 // A build grátis: os padrões prontos de FastFlags são grátis desde 05/12/2026
 // (foram PRO de 14/11 a 05/12), com a prévia das mudanças antes de gravar.
-vi.mock("../../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { OptimizationTab } from "../OptimizationTab";
 import { PerformanceTab } from "../PerformanceTab";
-import { openUpgradeDialog } from "../../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../../upgrade/upgradeDialogState";
 import { useSettings } from "../../../hooks/useSettings";
 import { setStore } from "../../../test-utils/renderWithStore";
 import { invokeMock, resetTauriMocks, setInvokeHandler } from "../../../test-utils/tauriMocks";

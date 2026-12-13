@@ -378,9 +378,6 @@ fn launch_queue_has_queued() -> bool {
     .0
 }
 
-/// Algum launch em andamento (conta na fila ou abrindo agora)? O portão da
-/// build PRO (`license/gate.rs`) não tranca o app no meio de um: a fila
-/// termina, e a checagem seguinte tranca.
 fn launch_queue_busy() -> bool {
     with_launch_queue(|queue| {
         queue
@@ -965,14 +962,6 @@ impl LaunchQueue {
     /// chegar espera a reserva cair (ou é recusado, se demorar).
     fn close_to_appends(&mut self) {
         self.accepting = false;
-    }
-
-    #[cfg(test)]
-    /// Alguma destas contas ainda espera a vez (`queued` ou `launching`)?
-    fn has_pending(&self, user_ids: &[i64]) -> bool {
-        self.entries
-            .iter()
-            .any(|entry| user_ids.contains(&entry.user_id) && !entry.state.is_terminal())
     }
 
     /// Solta a reserva: fecha toda conta que não chegou a estado final
@@ -1600,17 +1589,6 @@ async fn launch_queue_admit(
             }
             Admission::Closing => return Err(LAUNCH_ALREADY_ACTIVE.to_string()),
         }
-    }
-}
-
-#[cfg(test)]
-/// Espera estas contas saírem da fila (abrirem, falharem ou serem canceladas).
-/// É o caminho do preset cujo lote entrou no fim da fila de outro launch: o
-/// comando volta na hora, e contar os clientes abertos antes de as contas
-/// abrirem daria zero.
-async fn wait_until_launched(user_ids: &[i64]) {
-    while with_launch_queue(|queue| queue.has_pending(user_ids)).0 {
-        tokio::time::sleep(std::time::Duration::from_millis(250)).await;
     }
 }
 
@@ -4554,18 +4532,6 @@ mod launch_queue_tests {
         assert!(!queue.is_owner(FIRST));
     }
 
-    #[test]
-    fn has_pending_says_whether_some_of_the_accounts_still_wait() {
-        // É o que o preset espera quando o lote dele entrou no fim da fila de
-        // outro launch: contar os clientes antes de as contas abrirem daria 0.
-        let mut queue = appendable_with(&[1, 2]);
-        assert!(queue.has_pending(&[2, 3]));
-        queue.set_state(2, LaunchQueueState::Launching, None, 1_100);
-        assert!(queue.has_pending(&[2]));
-        queue.set_state(2, LaunchQueueState::Done, None, 1_200);
-        assert!(!queue.has_pending(&[2, 3]));
-        assert!(queue.has_pending(&[1]));
-    }
 
     #[test]
     fn a_finished_account_does_not_free_the_queue_while_the_batch_still_runs() {

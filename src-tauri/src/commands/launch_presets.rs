@@ -93,8 +93,6 @@ fn save_launch_preset(
     store: tauri::State<'_, LaunchPresetStore>,
     preset: LaunchPreset,
 ) -> Result<LaunchPreset, String> {
-    // Agendar é PRO: segue a licença, não a build (no modo grátis da build PRO
-    // o agendamento guardado fica como está e não é trocado).
     let saved = save_preset_in(store.inner(), preset, crate::license::is_pro_active(), chrono::Utc::now().timestamp_millis())?;
     // O submenu "Launch preset" da bandeja (PRO) segue a lista.
     refresh_tray_menu(&app);
@@ -206,9 +204,6 @@ mod launch_preset_command_tests {
         assert_eq!(preset_run_infos(&presets), vec![PresetRunInfo::default()]);
     }
 
-    /// O comando de salvar só deixa agendar com a licença PRO valendo (na
-    /// grátis, nunca): no modo grátis da build PRO (servidor de licenças fora do
-    /// ar; fiscalização v3, 10.2) a build é PRO, mas agendar não.
     #[test]
     fn the_save_command_lets_only_a_valid_pro_license_schedule() {
         let source = include_str!("launch_presets.rs");

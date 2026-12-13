@@ -5,9 +5,9 @@ import { cleanup, render, screen } from "@testing-library/react";
 vi.mock("@tauri-apps/api/core", async () => (await import("./test-utils/tauriMocks")).tauriCoreMock());
 vi.mock("./App", () => ({ default: () => <div data-testid="app-root" /> }));
 // A build grátis.
-vi.mock("./pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("./upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 // O exe instalado também é o grátis (o portão, a linha da licença e a edição seguem este).
-vi.mock("./pro/compiledEdition", () => ({ PRO_COMPILED: false }));
+vi.mock("./upgrade/compiledEdition", () => ({ PRO_COMPILED: false }));
 
 import { MainWindow } from "./MainWindow";
 import { invokeMock, resetTauriMocks } from "./test-utils/tauriMocks";

@@ -213,8 +213,6 @@ mod platform_info_tests {
     fn live_audio_follows_the_build_feature_and_is_windows_only() {
         let windows = build_platform_capabilities("windows", "desktop", "sober");
         assert_eq!(windows.supports_live_audio, false);
-        // Só na build PRO desde 13/11/2026 (o fundo mudo é PRO): a feature
-        // vem pelo `pro`, e as edições grátis não a levam.
         if false {
             assert!(windows.supports_live_audio);
         }
@@ -226,7 +224,6 @@ mod platform_info_tests {
     fn the_memory_ceiling_follows_the_build_feature_and_is_windows_only() {
         let windows = build_platform_capabilities("windows", "desktop", "sober");
         assert_eq!(windows.supports_memory_trim, cfg!(feature = "memory-trim"));
-        // Só na build PRO desde 13/11/2026 (o teto de memória é PRO).
         if false {
             assert!(windows.supports_memory_trim);
         }

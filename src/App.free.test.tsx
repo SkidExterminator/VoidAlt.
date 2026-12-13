@@ -12,9 +12,9 @@ vi.mock("@tauri-apps/plugin-autostart", () => ({
   disable: vi.fn(async () => {}),
 }));
 // A build grátis: a página Groups (entrar em grupos com várias contas) é PRO.
-vi.mock("./pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("./upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 // O exe instalado também é o grátis (o portão, a linha da licença e a edição seguem este).
-vi.mock("./pro/compiledEdition", () => ({ PRO_COMPILED: false }));
+vi.mock("./upgrade/compiledEdition", () => ({ PRO_COMPILED: false }));
 
 import App from "./App";
 import { makeAccount, setStore } from "./test-utils/renderWithStore";

@@ -169,7 +169,7 @@ pub struct DecisionContext<'a> {
     pub live: Option<&'a ReconnectEntryView>,
     /// O app foi fechado (ou reiniciado) logo depois desta queda.
     pub app_closed_after: bool,
-    /// Build PRO (sem ela, a reconexão nem existe).
+    /// Edição do app que está montando o relatório de uma decisão antiga.
     pub pro_build: bool,
     pub now_ms: i64,
 }
@@ -265,11 +265,11 @@ pub fn decision_for(record: &data::session_history::DropRecord, ctx: DecisionCon
         Some("notAttempted") => match reason {
             Some("notPro") if !ctx.pro_build => (
                 "notAttemptedFree",
-                "Not attempted: automatic reconnect is a MultiAlt PRO feature and this is the free version (only the timed Auto Rejoin exists here).".to_string(),
+                "Not attempted: at the time of this drop, automatic reconnect was only available in MultiAlt PRO.".to_string(),
             ),
             Some("notPro") => (
                 "notAttemptedNoLicense",
-                "Not attempted: automatic reconnect needs an active PRO license, and none was active.".to_string(),
+                "Not attempted: at the time of this drop, automatic reconnect required an active PRO license, and none was active.".to_string(),
             ),
             Some("off") => (
                 "notAttemptedOff",
@@ -1127,13 +1127,15 @@ mod problem_report_tests {
     }
 
     #[test]
-    fn the_free_build_says_reconnect_is_pro_and_a_pro_without_license_says_so() {
+    fn old_pro_decisions_describe_the_requirement_in_the_past() {
         let r = record(Some(277), facts("notAttempted", Some("notPro"), None, None));
         let free = DecisionContext { pro_build: false, ..ctx() };
         let (kind, text) = decision_for(&r, free);
         assert_eq!(kind, "notAttemptedFree");
-        assert!(text.contains("PRO feature") && text.contains("Auto Rejoin"), "{text}");
-        assert_eq!(decision_for(&r, ctx()).0, "notAttemptedNoLicense");
+        assert_eq!(text, "Not attempted: at the time of this drop, automatic reconnect was only available in MultiAlt PRO.");
+        let (kind, text) = decision_for(&r, ctx());
+        assert_eq!(kind, "notAttemptedNoLicense");
+        assert_eq!(text, "Not attempted: at the time of this drop, automatic reconnect required an active PRO license, and none was active.");
     }
 
     #[test]

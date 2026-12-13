@@ -10,11 +10,11 @@ vi.mock("../../hooks/usePrompt", async () => (await import("../../test-utils/pro
 // A build grátis: o teto de memória e o controle de CPU (cartões da página
 // Session e chips da lista "Em jogo") são grátis desde 05/12/2026 (foram PRO de
 // 13/11 a 05/12) e aparecem sem selo.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { SessionPage } from "./SessionPage";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { makeAccount, makePlatformCapabilities, renderWithStore } from "../../test-utils/renderWithStore";
 import { resetPromptMocks } from "../../test-utils/promptMocks";
 import { resetTauriMocks, setInvokeMap } from "../../test-utils/tauriMocks";

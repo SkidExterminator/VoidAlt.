@@ -12,8 +12,6 @@
 /// com a mais nova (ver `select_preferred_update`).
 const UPDATER_RELEASE_CHANNEL: &str = "beta";
 
-/// PRO completa (Nexus + Web Server). Toda build PRO instalada até 15/11/2026
-/// consulta este nome: ele não muda.
 pub(crate) const PRO_FEATURE_CHANNEL: &str = "pro";
 /// PRO padrão.
 pub(crate) const PRO_STANDARD_FEATURE_CHANNEL: &str = "pro-standard";
@@ -35,7 +33,6 @@ pub(crate) const RUNNING_FEATURE_CHANNEL: &str = if false {
 pub(crate) const LICENSE_ENDED: &str = "license_ended";
 pub(crate) const LICENSE_REQUIRED: &str = "license_required";
 
-/// "Não há build PRO publicada para esta edição" (resposta do "Update to PRO").
 const NO_PRO_BUILD: &str = "no_pro_build";
 
 /// Texto do erro `ReleaseNotFound` do plugin: 404 ou manifesto ilegível.
@@ -50,9 +47,6 @@ const DOWNLOAD_PROGRESS_INTERVAL: std::time::Duration = std::time::Duration::fro
 /// Nome do log do instalador MSI (citado pelo aviso de volta e pelo suporte).
 const UPDATE_INSTALL_LOG_NAME: &str = "RAMUpdateInstall.log";
 
-/// Cabeçalho com que a build PRO pede ao servidor de licenças as versões de
-/// teste (`on`/`off`). Quem decide a entrega é o servidor: só key beta tester
-/// recebe teste. docs/pro/beta-testers.md.
 const TEST_VERSIONS_HEADER: &str = "X-MultiAlt-Test-Versions";
 /// Opção "Receive test versions" (Settings › Updates, seção General). Ausente
 /// = ligada; só o texto `false` desliga.
@@ -78,8 +72,6 @@ fn normalize_updater_feature_channel(raw: &str) -> &'static str {
     }
 }
 
-/// Uma build PRO só lê o próprio canal: pelo grátis receberia a grátis como
-/// "atualização", e pelo outro PRO trocaria de edição sem ninguém pedir.
 fn effective_feature_channel(requested: &'static str, running: &'static str) -> &'static str {
     if is_pro_channel(running) {
         running
@@ -133,12 +125,6 @@ fn upgrade_license_access(license_state: &str) -> ProChannelAccess {
     }
 }
 
-/// O canal que a checagem consulta e se ela aceita a mesma versão (troca de
-/// edição). Build PRO sem key valendo (`LicenseEnded`/`LicenseRequired`):
-/// com `free_twin` (o interruptor `UPDATE_TO_FREE_IN_FREE_MODE`, só na build
-/// PRO), lê a grátis do mesmo tamanho e só aceita versão mais nova; sem ele, o
-/// erro da licença de sempre. Os outros estados seguem no canal PRO (inclusive
-/// o passe velho sem internet: o servidor decide). Puro.
 fn update_check_plan(
     edition: &'static str,
     allow_switch: bool,
@@ -159,7 +145,6 @@ fn update_check_plan(
     }
 }
 
-/// A build grátis não tem modo grátis da PRO: nada a trocar.
 fn free_mode_update_channel() -> Option<&'static str> {
     None
 }
@@ -732,8 +717,6 @@ mod pro_beta_updater_tests {
     }
 }
 
-/// Build PRO no modo grátis: a checagem lê a build grátis do mesmo tamanho
-/// (docs/desenho-atualizar-para-gratis-2026-11-25.md).
 #[cfg(test)]
 mod update_to_free_tests {
     use super::*;

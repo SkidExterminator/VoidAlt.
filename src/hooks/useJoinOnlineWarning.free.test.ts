@@ -7,7 +7,7 @@ import type { Account } from "../types";
  * Build grátis: a aba Webview é grátis desde 03/12/2026 (dono), então o aviso
  * de conta online também desconta a presença no site que ela causou.
  */
-vi.mock("../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 const invokeMock = vi.fn();
 vi.mock("@tauri-apps/api/core", () => ({

@@ -1,21 +1,3 @@
-// "Reset to default" da página Settings (docs/features/settings.md).
-//
-// O que volta ao padrão mora em `reset_keys.json`, lido também pelo teste do
-// front (`settingsReset.test.ts`), que falha quando a página passa a editar uma
-// chave que não está em lista nenhuma. Regras:
-// - `reset`: volta ao padrão nas duas edições;
-// - `resetProOnly`: só na build PRO — a grátis nunca reescreve dado do PRO;
-// - `kept`: aparece na página mas nunca é tocado (idioma, trava do app, canal e
-//   edição das atualizações, senha do web server, backups do isolamento...).
-// Fora das listas nada é tocado: contas, outras páginas, onboarding, migrações.
-//
-// "Padrão" é o que uma instalação nova teria: o valor de `fill_defaults` num INI
-// vazio, ou a chave ausente quando ela não tem padrão no backend (a tela cai no
-// próprio fallback, igual numa instalação nova).
-//
-// Antes de mexer, o INI inteiro vai para `RAMSettings.ini.before-reset`, ao lado.
-// O "Undo" devolve dali só as chaves que o reset alcança, para não desfazer o que
-// outra tela gravou nesse meio tempo.
 
 const SETTINGS_RESET_SPEC_JSON: &str = include_str!("reset_keys.json");
 const SETTINGS_RESET_BACKUP_SUFFIX: &str = ".before-reset";
@@ -331,7 +313,6 @@ mod settings_reset_tests {
         assert_eq!(get(&store, "Isolation", "Mode").as_deref(), Some("Off"));
         assert_eq!(get(&store, "Isolation", "SpoofMachineGuid").as_deref(), Some("false"));
         assert_eq!(get(&store, "Afk", "ShakeToStop").as_deref(), Some("false"));
-        // PRO, na build PRO.
         assert_eq!(get(&store, "General", "UnlockFPS").as_deref(), Some("false"));
         assert_eq!(get(&store, "General", "MaxFPSValue").as_deref(), Some("120"));
         assert_eq!(get(&store, "General", "GridAutoFit").as_deref(), Some("false"));

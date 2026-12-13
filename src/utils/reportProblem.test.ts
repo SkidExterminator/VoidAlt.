@@ -35,11 +35,21 @@ describe("Report a problem: the text for the owner", () => {
     expect(text).toContain("Roblox log around the drop: not recorded");
   });
 
-  it("the free build says auto-reconnect is a PRO feature, in the header and in the drop", () => {
-    const text = reportProblemFullText(reportProblemFixture(REPORT_FIXTURE_NOW, true), { timeZone: "UTC" });
+  it("the free build reports auto-reconnect like any other: it is free since 05/12/2026", () => {
+    const data = reportProblemFixture(REPORT_FIXTURE_NOW, true);
+    const text = reportProblemFullText(data, { timeZone: "UTC" });
     expect(text).toContain("free build (standard), no PRO");
-    expect(text).toContain("- Auto-reconnect: not available (PRO feature; saved choice: default ON, 1 account(s) set OFF)");
-    expect(text).toContain("Not attempted: automatic reconnect is a MultiAlt PRO feature and this is the free version");
+    expect(text).toContain("- Auto-reconnect: default ON, 1 account(s) set OFF; same server: yes");
+    expect(text).toContain("Not attempted: automatic reconnect was off for this account");
+    expect(text).not.toContain("PRO feature");
+  });
+
+  it("a PRO build without a valid key does not call auto-reconnect inactive", () => {
+    const data = { ...reportProblemFixture(), proActive: false };
+    const text = reportProblemFullText(data, { timeZone: "UTC" });
+    expect(text).toContain("PRO build (standard), license NOT active");
+    expect(text).toContain("- Auto-reconnect: default ON, 1 account(s) set OFF; same server: yes");
+    expect(text).not.toContain("inactive, no PRO license");
   });
 
   it("one file: the short summary on top for whoever reads it, the full report below", () => {

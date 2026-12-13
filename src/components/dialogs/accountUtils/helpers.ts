@@ -1,5 +1,5 @@
-import { proRequiredFeature } from "../../../pro/catalog";
-import { openUpgradeDialog } from "../../../pro/upgradeDialogState";
+import { proRequiredFeature } from "../../../upgrade/catalog";
+import { openUpgradeDialog } from "../../../upgrade/upgradeDialogState";
 
 /**
  * Funções puras e ajudantes do Account Utilities. Nada aqui fala com o
@@ -65,10 +65,6 @@ export function errorToastText(error: unknown, t: (text: string, options?: Recor
   return t("Error: {{error}}", { error: String(error) });
 }
 
-/**
- * O comando recusou por falta de PRO (build PRO sem key válida)? Abre o diálogo
- * do upgrade e devolve `true`: quem chamou mostra a seção travada, não o erro cru.
- */
 export function handleProRefusal(error: unknown): boolean {
   const feature = proRequiredFeature(error);
   if (!feature) return false;

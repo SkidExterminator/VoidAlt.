@@ -9,7 +9,7 @@ vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tau
 vi.mock("@tauri-apps/api/window", async () => (await import("../../test-utils/tauriMocks")).tauriWindowMock());
 vi.mock("@tauri-apps/api/webview", async () => (await import("../../test-utils/tauriMocks")).tauriWebviewMock());
 // Build grátis: o botão existe e funciona; o que é só do PRO fica de fora.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 const autostart = vi.hoisted(() => ({ enable: vi.fn(async () => {}), disable: vi.fn(async () => {}) }));
 vi.mock("@tauri-apps/plugin-autostart", () => autostart);
 

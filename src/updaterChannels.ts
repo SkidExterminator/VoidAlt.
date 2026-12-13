@@ -12,17 +12,6 @@ export type UpdaterFeatureChannel = "nexus-ws" | "standard";
  */
 export const UPDATER_RELEASE_CHANNEL: UpdaterReleaseChannel = "beta";
 
-/**
- * As quatro edições que este PC pode instalar (15/11/2026): as duas grátis e
- * as duas PRO, cada par com a padrão e a completa (Nexus + Web Server).
- *
- * `pro` é a PRO **completa** (`full,pro`) e `pro-standard` a PRO padrão
- * (`standard,pro`). O nome não espelha o das grátis (`<canal>-nexus-ws` para a
- * completa) de propósito: toda build PRO instalada até aqui é a completa e
- * consulta o canal `pro` (`/v1/update/pro/` no servidor de licenças). Se `pro`
- * passasse a ser a padrão, quem tem a completa atualizaria para a padrão sem
- * pedir e perderia Nexus e Web Server (o mesmo erro do relato de 28/10/2026).
- */
 export type ProEdition = "pro-standard" | "pro";
 export type AppEdition = UpdaterFeatureChannel | ProEdition;
 
@@ -48,11 +37,6 @@ export function normalizeAppEdition(value: string | null | undefined): AppEditio
   return normalizeUpdaterFeatureChannel(normalized);
 }
 
-/**
- * Na build PRO, a edição instalada é sempre uma PRO. Antes de o backend
- * responder o store está numa grátis: vale a PRO completa, a única que existia
- * até 15/11/2026.
- */
 export function installedProEdition(running: AppEdition): ProEdition {
   return running === "pro-standard" ? "pro-standard" : "pro";
 }

@@ -2,15 +2,6 @@ import { useSyncExternalStore } from "react";
 import type { FavoriteGame } from "./types";
 import { isPlausibleVipLink } from "./vipLinkFormat";
 
-/**
- * O estado da conferência dos links VIP salvos (PRO, `vip_link_check`;
- * docs/features/server-list.md, "Conferir os links VIP").
- *
- * Fica aqui, fora do código PRO, só o **estado** e as perguntas sobre ele: quem
- * confere de verdade é o `VipLinkChecker` (VipLinkCheckPro.tsx, carregado só na
- * build PRO). Na build grátis este estado nunca recebe resultado nenhum — o
- * selo do card e o aviso do Join simplesmente não aparecem.
- */
 
 /** O que o backend respondeu sobre um link (`api::roblox::VipLinkCheck`). */
 export type VipLinkStatus = "valid" | "broken" | "inactive" | "unknown" | "unsupported";

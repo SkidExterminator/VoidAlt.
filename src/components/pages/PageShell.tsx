@@ -2,8 +2,8 @@ import { useId, type ReactNode } from "react";
 import { useEscapeStack } from "../../hooks/useEscapeStack";
 import { TourButton } from "../tour/TourButton";
 import type { TourId } from "../tour/tours";
-import { ProBadge } from "../../pro/ProBadge";
-import type { ProFeatureCode } from "../../pro/catalog";
+import { ProBadge } from "../../upgrade/ProBadge";
+import type { ProFeatureCode } from "../../upgrade/catalog";
 
 /**
  * Casca comum das páginas da área principal (Session, AFK Mode, Avatars,

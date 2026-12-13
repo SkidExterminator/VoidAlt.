@@ -5,14 +5,14 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 vi.mock("../../store", async () => (await import("../../test-utils/renderWithStore")).storeModuleMock());
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tauriMocks")).tauriEventMock());
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 const edition = vi.hoisted(() => ({ IS_PRO_BUILD: false }));
-vi.mock("../../pro/edition", () => edition);
+vi.mock("../../upgrade/edition", () => edition);
 
 import { AutoClickerTab } from "./AutoClickerTab";
 import { makeAccount, setStore } from "../../test-utils/renderWithStore";
 import { emitTauriEvent, invokeMock, resetTauriMocks, setInvokeHandler } from "../../test-utils/tauriMocks";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 
 const ACCOUNTS = [makeAccount({ UserID: 11, Username: "alpha" }), makeAccount({ UserID: 22, Username: "bravo" })];
 

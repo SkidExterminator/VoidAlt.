@@ -105,10 +105,9 @@ export function reportProblemFixture(now = REPORT_FIXTURE_NOW, free = false): Pr
         lowMemory: false,
         dialogText: null,
         lastLogError: null,
-        decision: free ? "notAttemptedFree" : "notAttemptedOff",
-        decisionText: free
-          ? "Not attempted: automatic reconnect is a MultiAlt PRO feature and this is the free version (only the timed Auto Rejoin exists here)."
-          : "Not attempted: automatic reconnect was off for this account (Session > Keep accounts in game, or the account's reconnect chip).",
+        decision: "notAttemptedOff",
+        decisionText:
+          "Not attempted: automatic reconnect was off for this account (Session > Keep accounts in game, or the account's reconnect chip).",
         reconnectSetting: "off",
         logExcerpt: null,
       },

@@ -8,7 +8,7 @@ vi.mock("@tauri-apps/api/core", async () => (await import("../test-utils/tauriMo
 vi.mock("@tauri-apps/api/event", async () => (await import("../test-utils/tauriMocks")).tauriEventMock());
 vi.mock("../hooks/usePrompt", async () => (await import("../test-utils/promptMocks")).promptModuleMock());
 // A build grátis: a aba Webview é grátis desde 03/12/2026 (dono), sem selo PRO.
-vi.mock("../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { ChooseGameScreen, resetLaunchesPreparingForTests } from "./ChooseGameScreen";
 import { makeAccount, setStore } from "../test-utils/renderWithStore";

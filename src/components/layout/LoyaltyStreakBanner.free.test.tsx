@@ -5,11 +5,11 @@ import userEvent from "@testing-library/user-event";
 
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 // A build grátis: a key ativada aqui acabou e o app segue grátis.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { LOYALTY_NOTICE_DISMISSED_KEY, LoyaltyStreakBanner } from "./LoyaltyStreakBanner";
-import { publishLicenseStatus } from "../../pro/licenseWatch";
-import { formatLicenseDate, type LicenseStatus } from "../../pro/license";
+import { publishLicenseStatus } from "../../upgrade/licenseWatch";
+import { formatLicenseDate, type LicenseStatus } from "../../upgrade/license";
 import { invokeMock, resetTauriMocks, setInvokeHandler } from "../../test-utils/tauriMocks";
 
 const DAY = 86_400;

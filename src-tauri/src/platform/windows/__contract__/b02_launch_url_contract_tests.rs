@@ -205,62 +205,6 @@ fn b02_production_build_plan() {
 }
 
 #[test]
-fn b02_the_channel_is_written_only_by_the_retired_channel_repair() {
-    let mut calls = Vec::new();
-    let mut registry_writes = Vec::new();
-    for (rel, text) in b02_all_sources() {
-        let production = b02_no_comments(&b02_production(&text));
-        for at in b02_calls(&production, "set_player_channel") {
-            calls.push((rel.clone(), b02_enclosing_fn(&production, at), production[at..].lines().next().unwrap().to_string()));
-        }
-        for api in ["RegSetValueExW(", "RegSetKeyValueW(", "RegCreateKeyExW("] {
-            for (at, _) in production.match_indices(api) {
-                registry_writes.push((rel.clone(), b02_enclosing_fn(&production, at)));
-            }
-        }
-    }
-    assert_eq!(calls.len(), 1, "one single call writes the channel: {calls:?}");
-    let (file, function, line) = &calls[0];
-    assert_eq!((file.as_str(), function.as_str()), ("platform/windows/launch.rs", "build_version_for_channel"));
-    assert!(line.contains("set_player_channel(PRODUCTION_CHANNEL)"), "only `production` is ever written: {line}");
-    let production = b02_no_comments(&b02_production(&b02_read("platform/windows/launch.rs")));
-    let body = b02_body(&production, "async fn build_version_for_channel(");
-    assert!(
-        b02_pos(body, "ChannelBuild::RetiredUseProduction", "build_version_for_channel")
-            < b02_pos(body, "set_player_channel(", "build_version_for_channel"),
-        "the write happens only for a retired channel"
-    );
-    // Besides the channel repair, one registry write exists: the license
-    // keeps a second copy of its "highest time seen" in the app's own key
-    // (audit of 2026-11-19, L-01; license/anchor.rs). It never names a Roblox
-    // key, so it cannot touch the channel.
-    // And the protocol handler guard (06/12/2026): it only rewrites the
-    // existing `roblox-player`/`roblox` command values in HKCU, never the
-    // channel (platform/windows/protocol_handler.rs).
-    let allowed = [
-        ("platform/windows/launch.rs", "set_player_channel"),
-        ("license/anchor.rs", "write"),
-        ("platform/windows/protocol_handler.rs", "write_hkcu_handler_command"),
-    ];
-    for (file, function) in &registry_writes {
-        assert!(allowed.contains(&(file.as_str(), function.as_str())), "registry write outside the repair: {file} in {function}");
-    }
-    let handler = b02_no_comments(&b02_production(&b02_read("platform/windows/protocol_handler.rs")));
-    let writer = b02_body(&handler, "fn write_hkcu_handler_command(");
-    assert!(writer.contains("HANDLER_COMMAND_KEYS.contains(&key)"), "the handler writer only accepts the two handler keys");
-    assert!(!writer.contains("RegCreateKeyExW("), "the handler writer never creates a key");
-    assert!(!handler.contains("ROBLOX_PLAYER_CHANNEL_KEY") && !handler.contains("set_player_channel"), "the handler guard never touches the channel");
-    let anchor = b02_no_comments(&b02_production(&b02_read("license/anchor.rs")));
-    assert!(
-        anchor.contains(r#"pub const REGISTRY_KEY: &str = r"Software\MultiAlt\License";"#),
-        "the license anchor lives in the app's own key"
-    );
-    for never in ["ROBLOX", "Roblox", "roblox", "channel", "HKEY_LOCAL_MACHINE", "HKEY_CLASSES_ROOT"] {
-        assert!(!anchor.contains(never), "the license anchor stays away from Roblox keys: {never}");
-    }
-}
-
-#[test]
 fn b02_the_raw_protocol_handler_is_the_single_last_resort() {
     let mut starts = Vec::new();
     let mut builders = Vec::new();

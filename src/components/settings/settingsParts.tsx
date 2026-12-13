@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "../ui/Button";
 import { SettingRow } from "./settingsLayout";
-import type { ProFeatureCode } from "../../pro/catalog";
+import type { ProFeatureCode } from "../../upgrade/catalog";
 
 /**
  * Peças comuns às seções que saíram de Settings › General (11/10/2026).

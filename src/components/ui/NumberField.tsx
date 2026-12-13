@@ -1,6 +1,6 @@
 import { useTr } from "../../i18n/text";
-import { ProLabel } from "../../pro/ProLabel";
-import type { ProFeatureCode } from "../../pro/catalog";
+import { ProLabel } from "../../upgrade/ProLabel";
+import type { ProFeatureCode } from "../../upgrade/catalog";
 import { useFieldLayout } from "./fieldLayout";
 import { NumericInput } from "./NumericInput";
 

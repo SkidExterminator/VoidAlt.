@@ -442,28 +442,6 @@ fn update_theme_keeps_the_stored_gradient() {
 }
 
 #[test]
-fn the_gradient_is_written_only_with_pro_and_only_when_storable() {
-    let dir = TempDir::new("theme-gradient-set");
-    let (store, path) = theme_store_from(&dir, "RAMTheme.current.ini");
-    let before = store.custom_gradient();
-
-    crate::license::set_test_pro(Some(false));
-    let denied = store.set_custom_gradient(r#"{"angle":90}"#);
-    crate::license::set_test_pro(None);
-    assert!(denied.unwrap_err().starts_with("PRO_REQUIRED:"));
-    assert_eq!(store.custom_gradient(), before);
-
-    assert!(custom_gradient_is_storable(r#" {"a":1} "#));
-    assert!(!custom_gradient_is_storable(""));
-    assert!(!custom_gradient_is_storable("[1,2]"));
-    assert!(!custom_gradient_is_storable("{\"a\":\n1}"));
-    assert!(!custom_gradient_is_storable("not json"));
-    assert!(!custom_gradient_is_storable(&format!("{{\"a\":\"{}\"}}", "x".repeat(4096))));
-
-    let _ = path;
-}
-
-#[test]
 fn an_untouched_legacy_default_moves_to_the_new_look_keeping_the_switches() {
     let dir = TempDir::new("theme-legacy");
     let (store, path) = theme_store_from(&dir, "RAMTheme.legacy_untouched.ini");

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { useTr } from "../../i18n/text";
-import { ProBadge } from "../../pro/ProBadge";
-import type { ProFeatureCode } from "../../pro/catalog";
+import { ProBadge } from "../../upgrade/ProBadge";
+import type { ProFeatureCode } from "../../upgrade/catalog";
 
 /**
  * Subgrupo de uma seção da página Settings que abre e fecha (item 15 do lote

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { useTr } from "../../i18n/text";
 import { Button } from "./Button";
-import { ProLabel } from "../../pro/ProLabel";
-import type { ProFeatureCode } from "../../pro/catalog";
+import { ProLabel } from "../../upgrade/ProLabel";
+import type { ProFeatureCode } from "../../upgrade/catalog";
 import { useFieldLayout } from "./fieldLayout";
 
 /**

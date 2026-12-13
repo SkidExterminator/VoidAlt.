@@ -8,7 +8,7 @@ vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/taur
 vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tauriMocks")).tauriEventMock());
 /** Exe instalado: grátis por padrão; um teste liga o PRO (PRO padrão). */
 const proFlag = vi.hoisted(() => ({ on: false }));
-vi.mock("../../pro/compiledEdition", () => ({
+vi.mock("../../upgrade/compiledEdition", () => ({
   get PRO_COMPILED() {
     return proFlag.on;
   },

@@ -296,8 +296,8 @@
 }
 
 /*
- * Degradê PRO da pessoa (`custom_gradient`, src/pro/gradient): com ele ligado
- * e a licença ativa, src/pro/gradient/model.ts marca `data-custom-gradient`
+ * Degradê PRO da pessoa (`custom_gradient`, src/upgrade/gradient): com ele ligado
+ * e a licença ativa, src/upgrade/gradient/model.ts marca `data-custom-gradient`
  * e escreve as paradas (`--cg-page-stops`, `--cg-nav-stops`, já com a
  * opacidade da intensidade; a barra lateral um pouco mais forte) e a direção
  * (`--cg-angle`). Troca o aurora inteiro, nos dois tons do tema. Vem depois do
@@ -309,7 +309,7 @@
 }
 
 /*
- * Imagem de fundo PRO (src/pro/background): `data-bg-image` + `--bg-image` +
+ * Imagem de fundo PRO (src/upgrade/background): `data-bg-image` + `--bg-image` +
  * `--bg-dim` (a suavização, em %, quanto do chão do tema cobre a imagem, para o
  * texto continuar legível em qualquer imagem). Só a build PRO marca o atributo;
  * a barra lateral leva só o véu, sem a imagem. Vem depois do degradê: com os

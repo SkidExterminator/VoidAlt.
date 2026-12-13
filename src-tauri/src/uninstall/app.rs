@@ -900,12 +900,6 @@ mod uninstall_app_tests {
         production[start..end].split(',').map(str::trim).filter(|c| !c.is_empty()).map(str::to_string).collect()
     }
 
-    /// A tela de desinstalação tem de funcionar sempre: sem key, com a key
-    /// vencida, com o servidor fora do ar. Ela é um app à parte que nunca liga o
-    /// trinco da licença (fica no padrão, trancado), e o `ipc_guard::guarded`
-    /// consulta o portão: na build PRO, todo comando dela era recusado com
-    /// `LICENSE_REQUIRED` e a tela não listava nada (28/11/2026). Nenhum modo
-    /// do portão recusa um comando dela; comando novo aqui entra na lista.
     #[test]
     fn the_license_gate_never_refuses_the_uninstall_screen() {
         use crate::license::gate::{refusal, GateMode};

@@ -3,9 +3,9 @@ import { invoke } from "@tauri-apps/api/core";
 import { useTranslation } from "react-i18next";
 import { CalendarClock, X } from "lucide-react";
 import { useTr } from "../../i18n/text";
-import { formatLicenseDate, type LicenseStatus } from "../../pro/license";
-import { currentLicenseStatus, reloadLicenseStatus, useLicenseWatch } from "../../pro/licenseWatch";
-import { loyaltyGrace } from "../../pro/loyaltyStreak";
+import { formatLicenseDate, type LicenseStatus } from "../../upgrade/license";
+import { currentLicenseStatus, reloadLicenseStatus, useLicenseWatch } from "../../upgrade/licenseWatch";
+import { loyaltyGrace } from "../../upgrade/loyaltyStreak";
 
 /** O fim (segundos Unix) da key cujo aviso já apareceu: uma vez por key. */
 export const LICENSE_ENDED_NOTICE_SEEN_KEY = "multialt.licenseEndedNoticeSeen";
@@ -26,12 +26,6 @@ function readSeen(): string | null {
   }
 }
 
-/**
- * Quando a key guardada neste PC acabou, na build grátis. A key vitalícia, a
- * key valendo, a bloqueada e a build PRO (que tem a faixa do modo grátis) não
- * entram; nem os 3 primeiros dias, em que a faixa da fidelidade já fala do fim
- * (LoyaltyStreakBanner). Puro.
- */
 export function licenseEndedAt(status: LicenseStatus | null, nowSecs: number): number | null {
   if (!status || status.proBuild !== false || status.state !== "expired" || status.plan === "lifetime") return null;
   const endedAt = status.licenseExpiresAt;
@@ -40,13 +34,6 @@ export function licenseEndedAt(status: LicenseStatus | null, nowSecs: number): n
   return endedAt;
 }
 
-/**
- * Desenho de 25/11/2026: depois da troca da build PRO pela grátis, a grátis
- * encontra o `license.dat` que ficou. Se a key acabou, um aviso pequeno, **uma
- * vez**, que não trava nada: "Your PRO ended on <data>." com "Renew" (a loja,
- * pelo `license_open_store`: a página de renovar só existe na build PRO) e um
- * "x". Nada aqui sobe a grátis para o PRO.
- */
 export function LicenseEndedNotice() {
   const t = useTr();
   const { i18n } = useTranslation();

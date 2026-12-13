@@ -277,21 +277,6 @@ pub fn get_notes_path() -> PathBuf {
 }
 
 #[cfg(test)]
-pub fn get_recordings_path() -> PathBuf {
-    in_data_dir("RAMRecordings.json")
-}
-
-#[cfg(test)]
-pub fn get_python_workspace_dir() -> PathBuf {
-    in_data_dir("python")
-}
-
-#[cfg(test)]
-pub fn get_js_workspace_dir() -> PathBuf {
-    in_data_dir("javascript")
-}
-
-#[cfg(test)]
 mod settings_paths_tests {
     use super::*;
 

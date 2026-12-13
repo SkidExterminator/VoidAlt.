@@ -4,15 +4,15 @@ import { act, cleanup, render, screen, waitFor, within } from "@testing-library/
 import userEvent from "@testing-library/user-event";
 
 // A build grátis: a mesma página Plans, sem nada do PRO compilado.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 
 import { PlansPage } from "./PlansPage";
-import { resetPlansRequest } from "../../pro/upgradeDialogState";
-import { publishLicenseStatus } from "../../pro/licenseWatch";
+import { resetPlansRequest } from "../../upgrade/upgradeDialogState";
+import { publishLicenseStatus } from "../../upgrade/licenseWatch";
 import { invokeMock, resetTauriMocks, setInvokeHandler } from "../../test-utils/tauriMocks";
-import type { LicenseStatus } from "../../pro/license";
-import { PRO_FEATURES } from "../../pro/catalog";
+import type { LicenseStatus } from "../../upgrade/license";
+import { PRO_FEATURES } from "../../upgrade/catalog";
 
 const NONE: LicenseStatus = {
   proBuild: false,

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("../../../pro/edition", () => ({ IS_PRO_BUILD: true }));
+vi.mock("../../../upgrade/edition", () => ({ IS_PRO_BUILD: true }));
 
 import { afkCoverage, arrangeArgs, quickAfkConfig } from "./quickActions";
 import { parseGap } from "../../window-management/arrange";

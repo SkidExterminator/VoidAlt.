@@ -7,7 +7,7 @@ import { useEffect } from "react";
 vi.mock("../../store", async () => (await import("../../test-utils/renderWithStore")).storeModuleMock());
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 // A build grátis: conferir as sessões sozinho (session_watch) é grátis desde 03/12/2026.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 
 import { AccountsTab } from "./AccountsTab";
 import { useSettings } from "../../hooks/useSettings";

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { SetupChange } from "./setupChanges";
-import { ProBadge } from "../../pro/ProBadge";
+import { ProBadge } from "../../upgrade/ProBadge";
 
 /**
  * Uma lista de mudanças do Easy setup, no desenho das linhas de Settings: o

@@ -8,15 +8,15 @@ vi.mock("../../store", async () => (await import("../../test-utils/renderWithSto
 vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/tauriMocks")).tauriCoreMock());
 vi.mock("@tauri-apps/api/event", async () => (await import("../../test-utils/tauriMocks")).tauriEventMock());
 // A build grátis: o PRO aparece na lista e só instala com uma key ativada.
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
 // O exe instalado também é o grátis (o portão, a linha da licença e a edição seguem este).
-vi.mock("../../pro/compiledEdition", () => ({ PRO_COMPILED: false }));
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../upgrade/compiledEdition", () => ({ PRO_COMPILED: false }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { EditionRow } from "./EditionRow";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
-import { publishLicenseStatus } from "../../pro/licenseWatch";
-import type { LicenseStatus } from "../../pro/license";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
+import { publishLicenseStatus } from "../../upgrade/licenseWatch";
+import type { LicenseStatus } from "../../upgrade/license";
 import { useSettings } from "../../hooks/useSettings";
 import { PromptProvider } from "../../hooks/usePrompt";
 import { setStore, storeRef } from "../../test-utils/renderWithStore";

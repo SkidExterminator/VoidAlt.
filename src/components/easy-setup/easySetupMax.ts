@@ -19,8 +19,7 @@
  *   houver e o corte do teto de memória. Nunca passa do que o modo "número"
  *   diz que cabe.
  *
- * Os números acima moram em `utils/easySetupMaxData.ts` (até 07/12/2026 vinham
- * só do servidor de licenças, com o passe). Tudo aqui os recebe por
+ * Os números acima moram em `utils/easySetupMaxData.ts`. Tudo aqui os recebe por
  * `createProPlanner(data)`; o padrão é `EASY_SETUP_MAX_DATA`.
  */
 import {

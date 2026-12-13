@@ -9,13 +9,13 @@ vi.mock("@tauri-apps/api/core", async () => (await import("../../test-utils/taur
 // A build grátis (14/11/2026): os perfis de otimização vieram do projeto
 // original e são grátis; "While you play" e a devolução das configurações do
 // Roblox são PRO e aparecem no lugar, travados (regra B: nada PRO some).
-vi.mock("../../pro/edition", () => ({ IS_PRO_BUILD: false }));
-vi.mock("../../pro/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
+vi.mock("../../upgrade/edition", () => ({ IS_PRO_BUILD: false }));
+vi.mock("../../upgrade/upgradeDialogState", () => ({ openUpgradeDialog: vi.fn() }));
 
 import { OptimizationTab as OptTab } from "./OptimizationTab";
 import { StartupTab } from "./StartupTab";
 import { PerformanceTab } from "./PerformanceTab";
-import { openUpgradeDialog } from "../../pro/upgradeDialogState";
+import { openUpgradeDialog } from "../../upgrade/upgradeDialogState";
 import { useSettings } from "../../hooks/useSettings";
 import { setStore } from "../../test-utils/renderWithStore";
 import { invokeMock, resetTauriMocks, setInvokeHandler } from "../../test-utils/tauriMocks";

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Download, Layers, Loader2, Server } from "lucide-react";
 import { useStore } from "../../store";
 import { useTr } from "../../i18n/text";
-import { PRO_COMPILED } from "../../pro/compiledEdition";
+import { PRO_COMPILED } from "../../upgrade/compiledEdition";
 import { FullEditionBadge } from "./FullEditionBadge";
 
 export type FullEditionFeature = "nexus" | "webserver";
@@ -22,15 +22,6 @@ const INFO: Record<FullEditionFeature, { title: string; description: string; ico
   },
 };
 
-/**
- * O que a edição padrão mostra no lugar das páginas Nexus e Web Server (dono, 03/12/2026: quem quer a função nem
- * sabia que ela existia). Só texto e o botão da troca: nenhum código das funções, nenhum comando delas. O selo é o
- * da versão completa, que é grátis — não o do PRO.
- *
- * O botão troca de edição pelo próprio atualizador (`switchToCompleteEdition`: canal `<canal>-nexus-ws`, assinatura
- * conferida, nunca versão mais velha), como o cartão dos avatares. Na build PRO padrão a completa é a PRO completa:
- * o botão leva a Settings › Updates › Edition, onde essa troca mora.
- */
 export function FullEditionLocked({ feature }: { feature: FullEditionFeature }) {
   const t = useTr();
   const store = useStore();
