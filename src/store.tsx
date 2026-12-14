@@ -97,6 +97,7 @@ export type AppPage =
   | "afk"
   | "discord"
   | "live"
+  | "voidLive"
   /** Acesso remoto pelo celular/navegador (PRO, docs/features/phone-remote.md). */
   | "remote"
   | "avatars"
