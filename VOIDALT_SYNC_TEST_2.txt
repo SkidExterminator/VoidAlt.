@@ -1,0 +1,3 @@
+VOIDALT SYNC TEST 2
+
+This second marker confirms that new GitHub commits can be pulled into the local VOIDALT folder.
