@@ -1,0 +1,3 @@
+VOIDALT SYNC TEST
+
+If you can see this file locally after running git pull, the GitHub-to-PC sync test worked.
