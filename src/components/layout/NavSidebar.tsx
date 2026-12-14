@@ -162,7 +162,8 @@ export const navSections = (): NavSectionDef[] => [
     title: "Tools",
     items: [
       // A janela "MultiAlt Live" para transmitir as contas (docs/features/live.md).
-      { page: "live", label: "Live", icon: Radio, proFeature: "live" },
+      { page: "voidLive", label: "VOID Live", icon: Radio },
+      { page: "live", label: "MultiAlt Live", icon: Radio, proFeature: "live" },
       // Bloco de notas com abas, PIN de tela e .txt (docs/features/notes.md). Grátis.
       { page: "notes", label: "Notes", icon: StickyNote },
       // O que o app fez (launch, Auto Rejoin, Watcher).
