@@ -56,6 +56,7 @@ import { SessionPage } from "./components/pages/SessionPage";
 import { EasySetupPage } from "./components/pages/EasySetupPage";
 import { ConsolePage } from "./components/pages/ConsolePage";
 import { WindowManagementPage } from "./components/pages/WindowManagementPage";
+import { VoidLivePage } from "./components/pages/VoidLivePage";
 import { AfkPage } from "./components/pages/AfkPage";
 import { AvatarsPage } from "./components/pages/AvatarsPage";
 import { ScriptsPage } from "./components/pages/ScriptsPage";
@@ -392,6 +393,7 @@ function AppShell() {
             <EasySetupPage {...pageProps("easySetup")} />
             <ConsolePage {...pageProps("console")} />
             <WindowManagementPage {...pageProps("windows")} />
+            <VoidLivePage {...pageProps("voidLive")} />
             <AfkPage {...pageProps("afk")} />
             <ProPage Page={DiscordPagePro} feature="discord_webhook" {...pageProps("discord")} />
             <ProPage Page={LivePagePro} feature="live" {...pageProps("live")} />
